@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+    --color-*: initial;
+    --color-white: #ffffff;
+    --color-dark-purple: #282142;
+    --color-middle-purple: #493C79;
+    --color-light-purple: #7523D3;
+    --color-dark-red: #B10000;
+    --color-light-red: #FFBDBD;
+    --color-dark-green: #316D34;
+    --color-light-green: #A8EFA9;
+    --font-main: "Inter", sans-serif;
+}
