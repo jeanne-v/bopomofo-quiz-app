@@ -11,4 +11,16 @@
     --color-dark-green: #316D34;
     --color-light-green: #A8EFA9;
     --font-main: "Inter", sans-serif;
+    --text-sec: 2rem;
+    --text-sec--line-height: 2.5rem;
+}
+
+@layer base {
+    h1 {
+        @apply text-5xl leading-none sm:text-7xl;
+    }
+
+    h2 {
+        @apply text-sec;
+    }
 }
