@@ -14,13 +14,3 @@
     --text-sec: 2rem;
     --text-sec--line-height: 2.5rem;
 }
-
-@layer base {
-    h1 {
-        @apply text-5xl leading-none sm:text-7xl;
-    }
-
-    h2 {
-        @apply text-sec;
-    }
-}
