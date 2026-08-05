@@ -74,11 +74,42 @@ export default function App() {
     setIsQuizDone(true);
   }
 
-  if (isQuizDone) {
+  if (isQuizDone && questions) {
+    const wronglyAnsweredCharacters: string[] = [];
+    let correctAnsweredQuestionNb = 0;
+
+    questions.forEach((question) => {
+      if (question.answerStatus === "incorrect answer") {
+        wronglyAnsweredCharacters.push(question.character.symbol);
+      } else if (question.answerStatus === "correct answer") {
+        correctAnsweredQuestionNb++;
+      }
+    });
+
+    const hasPerfectScore = correctAnsweredQuestionNb === questions.length;
+
     return (
       <div className="bg-dark-purple min-h-screen p-4 md:p-6 flex justify-center items-center text-center text-white font-main">
         <main className="max-w-5xl flex flex-col gap-12 items-center">
+          <h1 className="text-5xl leading-none md:text-7xl">
+            {correctAnsweredQuestionNb}/{questions.length}
+          </h1>
+          {hasPerfectScore && <h2 className="text-sec">Perfect score !</h2>}
           <Button handleClick={startNewQuiz}>Start new quiz</Button>
+          {!hasPerfectScore && (
+            <div>
+              <h2 className="text-sec">Review list :</h2>
+              <div className="flex justify-center gap-4 mt-4">
+                {wronglyAnsweredCharacters.map((char) => {
+                  return (
+                    <span className="text-sec" key={char}>
+                      {char}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </main>
       </div>
     );
