@@ -4,6 +4,7 @@ import type { Question } from "./types";
 import Button from "./components/Button/Button";
 import Keyboard from "./components/Keyboard/Keyboard";
 import arrowRightIcon from "./assets/right-arrow.png";
+import { shuffleArray } from "./utils";
 
 export default function App() {
   const [questions, setQuestions] = useState<Question[] | null>(null);
@@ -23,6 +24,8 @@ export default function App() {
     const questions = characters.map(
       (character): Question => ({ character, answerStatus: "not answered" }),
     );
+
+    shuffleArray(questions);
 
     setQuestions(questions);
     setCurrentQuestionIndex(0);
