@@ -1,17 +1,23 @@
 import { useState } from "react";
 import characters from "./data/characters";
-import type { Character } from "./data/characters";
+import type { Question } from "./types";
 import Button from "./components/Button/Button";
 import Keyboard from "./components/Keyboard/Keyboard";
-
-interface Question {
-  character: Character;
-  answerStatus: "not answered" | "correct answer" | "incorrect answer";
-}
+import arrowRightIcon from "./assets/right-arrow.png";
 
 export default function App() {
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [isQuizDone, setIsQuizDone] = useState(false);
+
+  let isInIncorrectAnswerMode = false;
+
+  if (questions && questions[currentQuestionIndex].answerStatus === "incorrect answer") {
+    isInIncorrectAnswerMode = true;
+  }
+
+  const isOnLastQuestion =
+    questions && currentQuestionIndex === questions.length - 1 ? true : false;
 
   function startNewQuiz() {
     const questions = characters.map(
@@ -20,6 +26,62 @@ export default function App() {
 
     setQuestions(questions);
     setCurrentQuestionIndex(0);
+    setIsQuizDone(false);
+  }
+
+  function handleCharacterClick(characterSymbol: string) {
+    if (!questions) return;
+    const currentQuestion = questions[currentQuestionIndex];
+    const correctAnswer = currentQuestion.character.symbol;
+
+    const answerStatus =
+      correctAnswer === characterSymbol ? "correct answer" : "incorrect answer";
+
+    setQuestions((prevQuestions) => {
+      if (!prevQuestions) return null;
+
+      return prevQuestions.map((question, index): Question => {
+        if (index !== currentQuestionIndex) {
+          return question;
+        }
+
+        if (answerStatus === "incorrect answer") {
+          return {
+            ...question,
+            answerStatus: "incorrect answer",
+            selectedAnswer: characterSymbol,
+          };
+        } else {
+          return { ...question, answerStatus: "correct answer" };
+        }
+      });
+    });
+
+    if (answerStatus === "correct answer") {
+      if (!isOnLastQuestion) {
+        setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
+      } else {
+        setIsQuizDone(true);
+      }
+    }
+  }
+
+  function handleNextQuestionClick() {
+    setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
+  }
+
+  function handleSeeResultsBtnClick() {
+    setIsQuizDone(true);
+  }
+
+  if (isQuizDone) {
+    return (
+      <div className="bg-dark-purple min-h-screen p-4 md:p-6 flex justify-center items-center text-center text-white font-main">
+        <main className="max-w-5xl flex flex-col gap-12 items-center">
+          <Button handleClick={startNewQuiz}>Start new quiz</Button>
+        </main>
+      </div>
+    );
   }
 
   if (questions) {
@@ -27,19 +89,40 @@ export default function App() {
 
     return (
       <div className="bg-dark-purple min-h-screen p-4 flex justify-center items-center text-center text-white font-main">
-        <main className="max-w-5xl flex flex-col gap-12 items-center">
+        <main className="max-w-5xl flex flex-col gap-8 md:gap-10 items-center">
           <div className="flex flex-col gap-12 md:gap-16">
-            <div className="flex flex-col gap-8 md:gap-10">
+            <div className="flex flex-col items-center gap-8 md:gap-10">
+              {isInIncorrectAnswerMode && (
+                <p className="bg-light-red h-10 px-3 flex items-center text-dark-red rounded-sm">
+                  Wrong answer selected...
+                </p>
+              )}
+
               <p className="text-sec">
                 Question {currentQuestionIndex + 1}/{questions.length}
               </p>
+
               <h1 className="text-7xl leading-none uppercase">
                 {currentQuestion.character.value}
               </h1>
             </div>
 
-            <Keyboard />
+            <Keyboard
+              handleKeyClick={handleCharacterClick}
+              currentQuestion={currentQuestion}
+            />
           </div>
+          {isInIncorrectAnswerMode && (
+            <button
+              onClick={
+                isOnLastQuestion ? handleSeeResultsBtnClick : handleNextQuestionClick
+              }
+              className="h-10 pt-2 cursor-pointer flex gap-1 items-center text-2xl leading-8"
+            >
+              <span>{isOnLastQuestion ? "See results" : "Next question"}</span>
+              <img className="h-8" src={arrowRightIcon} alt="" />
+            </button>
+          )}
         </main>
       </div>
     );

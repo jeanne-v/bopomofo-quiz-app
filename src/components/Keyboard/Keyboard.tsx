@@ -1,7 +1,15 @@
+import { type Question, type AnswerStatus } from "../../types";
 import characters from "../../data/characters";
 import Key from "../Key/Key";
 
-export default function Keyboard() {
+interface KeyboardProps {
+  handleKeyClick: (keyValue: string) => void;
+  currentQuestion: Question;
+}
+
+export default function Keyboard({ handleKeyClick, currentQuestion }: KeyboardProps) {
+  const isInIncorrectAnswerMode = currentQuestion.answerStatus === "incorrect answer";
+
   return (
     <div className="max-w-87 md:max-w-184 flex flex-wrap justify-center gap-3">
       {characters.map((character, index) => {
@@ -12,9 +20,27 @@ export default function Keyboard() {
           classes = "md:mr-7";
         }
 
+        let variant: AnswerStatus = "not answered";
+
+        if (
+          isInIncorrectAnswerMode &&
+          character.symbol === currentQuestion.character.symbol
+        ) {
+          variant = "correct answer";
+        }
+
+        if (
+          isInIncorrectAnswerMode &&
+          character.symbol === currentQuestion.selectedAnswer
+        ) {
+          variant = "incorrect answer";
+        }
+
         return (
           <div key={character.symbol} className={classes}>
-            <Key handleClick={() => {}}>{character.symbol}</Key>
+            <Key handleClick={() => handleKeyClick(character.symbol)} variant={variant}>
+              {character.symbol}
+            </Key>
           </div>
         );
       })}

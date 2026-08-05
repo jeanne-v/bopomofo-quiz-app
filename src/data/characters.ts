@@ -1,7 +1,4 @@
-interface Character {
-  symbol: string;
-  value: string;
-}
+import type { Character } from "../types";
 
 const characters: Character[] = [
   {
@@ -171,4 +168,3 @@ const characters: Character[] = [
 ];
 
 export default characters;
-export type { Character };
