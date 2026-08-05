@@ -118,6 +118,8 @@ export default function App() {
   if (questions) {
     const currentQuestion = questions[currentQuestionIndex];
 
+    const isToneMarkQuestion = currentQuestion.character.value.includes("tone");
+
     return (
       <div className="bg-dark-purple min-h-screen p-4 flex justify-center items-center text-center text-white font-main">
         <main className="max-w-5xl flex flex-col gap-8 md:gap-10 items-center">
@@ -133,7 +135,9 @@ export default function App() {
                 Question {currentQuestionIndex + 1}/{questions.length}
               </p>
 
-              <h1 className="text-7xl leading-none uppercase">
+              <h1
+                className={`text-7xl leading-none ${isToneMarkQuestion ? "" : "uppercase"}`}
+              >
                 {currentQuestion.character.value}
               </h1>
             </div>
