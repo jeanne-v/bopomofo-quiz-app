@@ -102,7 +102,7 @@ export default function App() {
           {!hasPerfectScore && (
             <div>
               <h2 className="text-sec">Review list :</h2>
-              <div className="flex justify-center gap-4 mt-4">
+              <div className="flex flex-wrap justify-center gap-4 mt-4">
                 {wronglyAnsweredCharacters.map((char) => {
                   return (
                     <span className="text-sec" key={char}>
