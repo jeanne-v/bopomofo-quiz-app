@@ -11,7 +11,7 @@ export default function Key({
   handleClick,
   variant = "not answered",
 }: KeyProps) {
-  let variantStyles = "bg-middle-purple";
+  let variantStyles = "bg-middle-purple text-white";
 
   if (variant === "incorrect answer") {
     variantStyles = "bg-light-red text-dark-red";
