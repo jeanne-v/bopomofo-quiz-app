@@ -1,0 +1,15 @@
+{
+  "name": "Bopomofo quiz app",
+  "short_name": "注音符號練習",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#493C79",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
