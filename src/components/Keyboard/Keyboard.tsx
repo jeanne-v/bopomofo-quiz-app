@@ -38,7 +38,11 @@ export default function Keyboard({ handleKeyClick, currentQuestion }: KeyboardPr
 
         return (
           <div key={character.symbol} className={classes}>
-            <Key handleClick={() => handleKeyClick(character.symbol)} variant={variant}>
+            <Key
+              disabled={isInIncorrectAnswerMode}
+              handleClick={() => handleKeyClick(character.symbol)}
+              variant={variant}
+            >
               {character.symbol}
             </Key>
           </div>

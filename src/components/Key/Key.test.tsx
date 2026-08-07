@@ -19,6 +19,16 @@ describe("The Key component", () => {
     expect(fn).toHaveBeenCalled();
   });
 
+  it("should disable button if disabled prop has value of true", () => {
+    render(
+      <Key handleClick={() => {}} disabled={true}>
+        ㄓ
+      </Key>,
+    );
+
+    expect(screen.getByRole("button")).toBeDisabled();
+  });
+
   describe("it should render component with corresponding classes for given variant", () => {
     it("should render component with default style classes if no variant prop is given", () => {
       render(<Key handleClick={() => {}}>ㄓ</Key>);
