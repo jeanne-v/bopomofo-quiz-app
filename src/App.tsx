@@ -126,7 +126,7 @@ export default function App() {
     return (
       <div className="bg-dark-purple min-h-screen p-4 flex justify-center items-center text-center text-white font-main">
         <main className="max-w-5xl flex flex-col gap-8 md:gap-10 items-center">
-          <div className="flex flex-col gap-12 md:gap-16">
+          <div className="flex flex-col gap-10 md:gap-12">
             <div className="flex flex-col items-center gap-8 md:gap-10">
               {isInIncorrectAnswerMode && (
                 <p className="bg-light-red h-10 px-3 flex items-center text-dark-red rounded-sm">
@@ -134,12 +134,12 @@ export default function App() {
                 </p>
               )}
 
-              <p className="text-sec">
+              <p className="text-2xl leading-8 md:text-sec md:leading-10">
                 Question {currentQuestionIndex + 1}/{questions.length}
               </p>
 
               <h1
-                className={`text-7xl leading-none ${isToneMarkQuestion ? "" : "uppercase"}`}
+                className={`text-6xl md:text-7xl leading-none ${isToneMarkQuestion ? "" : "uppercase"}`}
               >
                 {currentQuestion.character.value}
               </h1>
